@@ -1,0 +1,101 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>obra/superpowers — Agentic Skills Framework 學習展示</title><style>:root{--bg:#0f1117;--card:#1a1e2a;--line:#2c3348;--txt:#eef1f8;--mut:#9aa6bf;--acc:#6ea8fe;--ok:#3fb97f;--warn:#e0a83e;--bad:#e05e5e;--mock:#b48ce8}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,'Noto Sans TC',sans-serif;background:var(--bg);color:var(--txt);line-height:1.65}
+header{padding:28px 20px 10px;max-width:1100px;margin:auto}h1{margin:.2em 0;font-size:30px}.banner{background:#3a2d10;border:1px solid var(--warn);padding:10px 14px;border-radius:10px;font-weight:700}
+.sub{color:var(--mut)}main{max-width:1100px;margin:auto;padding:16px 20px 50px}section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:16px 0}
+input,select,textarea{width:100%;padding:10px;border-radius:8px;border:1px solid var(--line);background:#10131d;color:var(--txt);font-size:15px}
+.row{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px}@media(max-width:700px){.row{grid-template-columns:1fr}}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin-top:14px}
+.skill{border:1px solid var(--line);border-radius:12px;padding:14px;cursor:pointer;background:#141826}.skill:hover,.skill.sel{border-color:var(--acc)}
+.skill b{font-family:ui-monospace,monospace;color:var(--acc)}.tag{display:inline-block;font-size:12px;border:1px solid var(--line);border-radius:99px;padding:1px 8px;margin:2px;color:var(--mut)}
+button{background:var(--acc);color:#08111f;border:0;border-radius:8px;padding:10px 16px;font-weight:700;cursor:pointer;margin:6px 6px 6px 0}
+button.ghost{background:transparent;color:var(--acc);border:1px solid var(--acc)}pre{background:#0a0d14;border:1px solid var(--line);border-radius:10px;padding:14px;overflow:auto;white-space:pre-wrap;word-break:break-word}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{border-bottom:1px solid var(--line);padding:7px;text-align:left;vertical-align:top}
+.st{font-weight:700;white-space:nowrap}.done{color:var(--ok)}.mock{color:var(--mock)}.sub2{color:var(--warn)}.blocked{color:var(--bad)}
+.kpis{display:flex;gap:10px;flex-wrap:wrap}.kpi{border:1px solid var(--line);border-radius:10px;padding:8px 14px}.kpi b{font-size:20px}
+label{font-size:13px;color:var(--mut)}a{color:var(--acc)}</style></head><body>
+<header><div class="banner">⚠️ 依原版文件重現的學習展示，非原版軟體，未執行原版</div>
+<h1>obra/superpowers — Agentic Skills Framework</h1><p class="sub">原專案：<a href="https://github.com/obra/superpowers">obra/superpowers</a>（ledger 記錄 345,452 星，2026-12-30）｜本頁依其公開 README 盤點重現，未安裝、未執行原版任何程式。</p>
+<p>給 coding agent 的完整軟體開發方法論：可組合技能＋初始指示確保 agent 真的會用。agent 不直接跳進寫 code，先問你真正想做什麼、挖出 spec、寫計畫，再以子代理驅動開發執行。</p>
+<div class="kpis"><div class="kpi">技能總數<br><b>15</b></div><div class="kpi">覆蓋清單<br><b>13 項</b></div>
+<div class="kpi">已做<br><b class="done">4</b></div><div class="kpi">mock<br><b class="mock">2</b></div>
+<div class="kpi">子集<br><b class="sub2">2</b></div><div class="kpi">blocked<br><b class="blocked">5</b></div></div></header>
+<main>
+<section><h2>🧭 基本工作流（README，順序就是重點）</h2><ol>
+<li><b>brainstorming</b> — 做任何東西前先挖需求，分段呈現設計給你簽核</li>
+<li><b>writing-plans</b> — 拆小口任務，確切路徑＋驗證步驟</li>
+<li><b>using-git-worktrees</b> — 隔離分支工作區，驗證測試基線</li>
+<li><b>subagent-driven-development</b>（最徹底）或 <b>executing-plans</b>（最省）</li>
+<li><b>test-driven-development</b> — RED-GREEN-REFACTOR</li>
+<li><b>requesting-code-review</b> — 對照計畫審查，critical 擋進度</li>
+<li><b>finishing-a-development-branch</b> — 驗證、merge/PR/保留、清 worktree</li></ol>
+<p><b>四大哲學：</b>測試先行（永遠先寫測試）・系統化勝於隨興・降低複雜度・證據勝於宣稱。</p>
+<p class="sub">由 Jesse Vincent 與 Prime Radiant 團隊打造，MIT 授權。技能自動觸發，你不用做任何特別的事——你的 coding agent 就這樣有了 Superpowers。</p></section>
+<section><h2>1️⃣ 技能清單（可搜尋／篩選，點卡片看說明）</h2>
+<div class="row"><div><label>搜尋關鍵字（英文名／中文／用途）</label><input id="q" placeholder="例：tdd、測試、訪談…"></div>
+<div><label>分類</label><select id="cat"></select></div><div><label>觸發方式</label><select id="inv"></select></div></div>
+<p id="count" class="sub"></p><div id="grid" class="grid"></div>
+<div id="detail" style="margin-top:16px"></div></section>
+
+<section><h2>2️⃣ 安裝指令組裝器（依選擇即時組裝，可複製）</h2>
+<p class="sub">指令文字依原版 README；本頁只組裝文字，不會真的安裝。先在上方點選一個技能，再選你的 agent。</p>
+<div class="row"><div><label>你的 coding agent</label><select id="agent"></select></div>
+<div><label><input type="checkbox" id="onlyOne" style="width:auto"> 只裝目前選的這一個技能（若該 agent 支援）</label></div><div></div></div>
+<pre id="cmd"></pre><p id="cmdNote" class="sub"></p>
+<button onclick="copyCmd()">複製指令</button><span id="copyMsg"></span></section>
+
+<section><h2>3️⃣ 範例情境模擬（mock 輸出）</h2>
+<label>選情境</label><select id="scenario"></select>
+<label>你的需求／輸入（可改）</label><textarea id="scenarioInput" rows="2"></textarea>
+<button onclick="runScenario()">▶ 跑模擬</button>
+<pre id="out">按「跑模擬」看這個流程會怎麼走（模擬文字，非真實 agent）。</pre></section>
+
+<section><h2>4️⃣ 覆蓋清單（逐項標明）</h2>
+<p class="sub"><span class="done">已做</span>=本頁真能操作；<span class="mock">mock</span>=模擬輸出；<span class="sub2">子集</span>=只做到 README 摘要層級；<span class="blocked">blocked</span>=需真實 agent／帳號／安裝，未執行。</p>
+<table><tr><th>#</th><th>功能（依原版 README）</th><th>狀態</th><th>說明</th></tr><tr><td>1</td><td>技能清單搜尋／分類／觸發方式篩選（15 技能）</td><td class='st done'>已做</td><td>本頁 JS 真篩選</td></tr><tr><td>2</td><td>點技能看說明（用途／時機／做法）</td><td class='st done'>已做</td><td>README 摘要層級</td></tr><tr><td>3</td><td>安裝指令依 harness 即時組裝、複製</td><td class='st done'>已做</td><td>16 種 harness 指令依 README</td></tr><tr><td>4</td><td>基本工作流 7 步情境模擬</td><td class='st mock'>mock</td><td>文字模擬全程</td></tr><tr><td>5</td><td>出事診斷／除錯驗證情境模擬</td><td class='st mock'>mock</td><td>文字模擬</td></tr><tr><td>6</td><td>四大哲學與技能分組（測試／除錯／協作／Meta）</td><td class='st done'>已做</td><td>下方呈現，依 README</td></tr><tr><td>7</td><td>每個技能的完整 SKILL.md 與附屬參考檔</td><td class='st sub2'>子集</td><td>只做到 README 摘要，未收錄全文（如 writing-good-tests.md）</td></tr><tr><td>8</td><td>真的自動觸發技能（bootstrap／hooks）</td><td class='st blocked'>blocked</td><td>需真實 coding agent，未執行原版</td></tr><tr><td>9</td><td>真的安裝 plugin 到各 harness</td><td class='st blocked'>blocked</td><td>只組裝指令文字，未安裝</td></tr><tr><td>10</td><td>子代理驅動開發真的派子代理跑數小時</td><td class='st blocked'>blocked</td><td>需真實 agent 與專案</td></tr><tr><td>11</td><td>brainstorming 視覺夥伴（visual companion）與其 telemetry</td><td class='st blocked'>blocked</td><td>需本地 server；README 說明可設 SUPERPOWERS_DISABLE_TELEMETRY 停用</td></tr><tr><td>12</td><td>商業支援（Prime Radiant）／Discord 社群</td><td class='st blocked'>blocked</td><td>外部服務，未串接</td></tr><tr><td>13</td><td>貢獻流程（dev 分支、Quorum evals、npm test）</td><td class='st sub2'>子集</td><td>README 有述，本頁未重現測試 harness</td></tr></table></section>
+</main>
+<script>const SKILLS=[{"name": "test-driven-development", "zh": "測試驅動開發", "cat": "測試", "inv": "自動觸發（mandatory workflow）", "desc": "RED-GREEN-REFACTOR 循環（附 writing-good-tests.md 參考）。", "when": "實作期間。", "how": "先寫失敗測試、看它失敗、寫最小 code、看它通過、commit；刪掉測試前先寫的 code。", "kw": "tdd test 測試 red green"}, {"name": "systematic-debugging", "zh": "系統化除錯", "cat": "除錯", "inv": "自動觸發（mandatory workflow）", "desc": "4 階段根因流程（附 root-cause-tracing、defense-in-depth、condition-based-waiting 技巧）。", "when": "遇到 bug 時。", "how": "先找根因再修，不亂猜。", "kw": "debug bug 根因"}, {"name": "verification-before-completion", "zh": "完成前驗證", "cat": "除錯", "inv": "自動觸發（mandatory workflow）", "desc": "確保真的修好了。", "when": "宣稱完成之前。", "how": "拿出證據驗證，不憑感覺說好了。", "kw": "verify 驗證 證據"}, {"name": "diagnosing-superpowers", "zh": "診斷 Superpowers 本身", "cat": "除錯", "inv": "自動觸發（mandatory workflow）", "desc": "查 session 裡出了什麼問題、附證據；可匯出清洗過的 bundle 或開 issue。", "when": "技能亂觸發／不觸發／燒太多 token 時。", "how": "讀 session transcript、逐行證據報告；對 agent 說「figure out what went wrong with superpowers in this session」。", "kw": "diagnose 診斷 session"}, {"name": "brainstorming", "zh": "腦力激盪／需求挖掘", "cat": "協作", "inv": "自動觸發（mandatory workflow）", "desc": "動手前先挖出你真正想要什麼、為什麼。", "when": "做任何東西之前。", "how": "用問題讓你描述、回放理解讓你糾正；小改動給短設計文件，專案給可照著規劃的設計文件，分段呈現好消化。", "kw": "brainstorm 需求 設計 spec"}, {"name": "writing-plans", "zh": "寫實作計畫", "cat": "協作", "inv": "自動觸發（mandatory workflow）", "desc": "詳細實作計畫。", "when": "設計核准後。", "how": "拆成小口任務，每個任務有確切檔案路徑與驗證步驟，清楚到沒脈絡的新手也能照做；強調真 TDD、YAGNI、DRY。", "kw": "plan 計畫 任務"}, {"name": "executing-plans", "zh": "行內執行計畫", "cat": "協作", "inv": "自動觸發（mandatory workflow）", "desc": "行內執行：一個脈絡、一次最終審查（最省）。", "when": "有計畫、想省 token 時。", "how": "在目前 session 逐項實作，整分支最後審一次。", "kw": "execute 執行 計畫"}, {"name": "dispatching-parallel-agents", "zh": "派平行代理", "cat": "協作", "inv": "自動觸發（mandatory workflow）", "desc": "並行子代理工作流。", "when": "多個獨立任務可同時跑時。", "how": "同時派多個子代理分工。", "kw": "parallel 平行 subagent"}, {"name": "requesting-code-review", "zh": "請求程式審查", "cat": "協作", "inv": "自動觸發（mandatory workflow）", "desc": "審查前檢查清單。", "when": "整分支／里程碑／合併前。", "how": "對照計畫審查、依嚴重程度報告，critical 問題擋住進度。", "kw": "review 審查"}, {"name": "receiving-code-review", "zh": "接受審查回饋", "cat": "協作", "inv": "自動觸發（mandatory workflow）", "desc": "回應審查意見。", "when": "收到 code review 回饋時。", "how": "有紀律地處理回饋而非盲從或防衛。", "kw": "review 回饋"}, {"name": "using-git-worktrees", "zh": "使用 Git Worktree", "cat": "協作", "inv": "自動觸發（mandatory workflow）", "desc": "平行開發分支的隔離工作區。", "when": "執行開始、計畫核准後。", "how": "在新分支建隔離 workspace、跑專案 setup、驗證乾淨的測試基線。", "kw": "git worktree 分支"}, {"name": "finishing-a-development-branch", "zh": "收尾開發分支", "cat": "協作", "inv": "自動觸發（mandatory workflow）", "desc": "Merge／PR 決策工作流。", "when": "任務完成時。", "how": "驗證測試、呈現選項（merge／PR／保留）、清理 worktree。", "kw": "merge pr 分支 收尾"}, {"name": "subagent-driven-development", "zh": "子代理驅動開發", "cat": "協作", "inv": "自動觸發（mandatory workflow）", "desc": "快速迭代＋單次任務審查（規格符合＋程式品質）。", "when": "有實作計畫時（最徹底的路線）。", "how": "每個任務派全新子代理、逐項審查後繼續；agent 可自主跑數小時不偏離計畫。", "kw": "subagent 子代理 開發"}, {"name": "writing-skills", "zh": "寫新技能", "cat": "Meta", "inv": "自動觸發（mandatory workflow）", "desc": "依最佳實務建立新技能（附測試方法論）。", "when": "要新增／修改技能時。", "how": "照指南寫並測試技能；注意上游通常不接受新技能貢獻。", "kw": "writing skills 寫技能"}, {"name": "using-superpowers", "zh": "使用 Superpowers 入門", "cat": "Meta", "inv": "自動觸發（mandatory workflow）", "desc": "技能系統介紹（bootstrap）。", "when": "每個 session 開始。", "how": "初始指示確保 agent 會用這些技能：任何任務前先檢查相關技能。", "kw": "bootstrap 入門 系統"}];
+const INSTALL={"Claude Code（官方 marketplace）": "/plugin install superpowers@claude-plugins-official", "Claude Code（Superpowers marketplace）": "/plugin marketplace add obra/superpowers-marketplace\n/plugin install superpowers@superpowers-marketplace", "Antigravity": "agy plugin install https://github.com/obra/superpowers", "Codex CLI": "/plugins\n# 搜尋 superpowers，選 Install Plugin（Codex App 則點側欄 Plugins，Coding 區點 +）", "Cursor": "/add-plugin superpowers", "Devin CLI": "devin plugins install obra/superpowers\n# 更新：devin plugins update superpowers", "Factory Droid": "droid plugin marketplace add https://github.com/obra/superpowers\ndroid plugin install superpowers@superpowers", "Gemini CLI": "gemini extensions install https://github.com/obra/superpowers\n# 更新：gemini extensions update superpowers", "GitHub Copilot CLI": "copilot plugin marketplace add obra/superpowers-marketplace\ncopilot plugin install superpowers@superpowers-marketplace", "Grok Build CLI": "grok plugin install superpowers@xai-official --trust", "Kimi Code": "/plugins install https://github.com/obra/superpowers", "OpenCode": "Fetch and follow instructions from https://raw.githubusercontent.com/obra/superpowers/refs/heads/main/.opencode/INSTALL.md", "Pi": "pi install git:github.com/obra/superpowers", "Qwen Code": "qwen extensions install obra/superpowers", "Hermes Agent": "hermes plugins install obra/superpowers --enable", "Muse": "git clone https://github.com/obra/superpowers.git\nmuse plugins install ./superpowers\nmuse plugins approve superpowers"};
+const SINGLE={};
+const NOTES={"Claude Code（官方 marketplace）": "安裝依 harness 而異，用幾個就各裝一份；技能自動觸發，不用手動呼叫。", "Claude Code（Superpowers marketplace）": "安裝依 harness 而異，用幾個就各裝一份；技能自動觸發，不用手動呼叫。", "Antigravity": "安裝依 harness 而異，用幾個就各裝一份；技能自動觸發，不用手動呼叫。", "Codex CLI": "安裝依 harness 而異，用幾個就各裝一份；技能自動觸發，不用手動呼叫。", "Cursor": "安裝依 harness 而異，用幾個就各裝一份；技能自動觸發，不用手動呼叫。", "Devin CLI": "安裝依 harness 而異，用幾個就各裝一份；技能自動觸發，不用手動呼叫。", "Factory Droid": "安裝依 harness 而異，用幾個就各裝一份；技能自動觸發，不用手動呼叫。", "Gemini CLI": "安裝依 harness 而異，用幾個就各裝一份；技能自動觸發，不用手動呼叫。", "GitHub Copilot CLI": "安裝依 harness 而異，用幾個就各裝一份；技能自動觸發，不用手動呼叫。", "Grok Build CLI": "安裝依 harness 而異，用幾個就各裝一份；技能自動觸發，不用手動呼叫。", "Kimi Code": "安裝依 harness 而異，用幾個就各裝一份；技能自動觸發，不用手動呼叫。", "OpenCode": "安裝依 harness 而異，用幾個就各裝一份；技能自動觸發，不用手動呼叫。", "Pi": "安裝依 harness 而異，用幾個就各裝一份；技能自動觸發，不用手動呼叫。", "Qwen Code": "安裝依 harness 而異，用幾個就各裝一份；技能自動觸發，不用手動呼叫。", "Hermes Agent": "裝完重啟 session；Hermes 無 post-compaction hook，超長 session 壓縮後可能失去 bootstrap，技能不再觸發就開新 session。", "Muse": "原生 Muse plugin，SessionStart hook 注入 bootstrap。裝完重啟 session；驗證法：新 session 說 Let's make a react todo list，應在寫 code 前自動觸發 brainstorming。"};
+const SCENARIOS=[{"title": "基本工作流全程：做一個 React 待辦清單", "def": "Let's make a react todo list（做一個 React 待辦清單）", "steps": ["brainstorming 自動觸發（不直接寫 code）：先問你「{input}」要給誰用、要不要同步、截止日提醒？", "把挖出的 spec 分段給你看，你簽核設計。", "writing-plans：拆小口任務，每項有確切檔案路徑＋驗證步驟，強調 TDD／YAGNI／DRY。", "using-git-worktrees：新分支隔離工作區，驗證測試基線乾淨。", "subagent-driven-development：每任務派全新子代理，逐項審查（規格＋品質）。", "test-driven-development：每步 RED→GREEN→REFACTOR，刪掉測試前寫的 code。", "requesting-code-review → finishing-a-development-branch：審查、驗證測試、選 merge／PR／保留、清 worktree。"], "end": "agent 在任何任務前先檢查相關技能——這是強制工作流，不是建議。"}, {"title": "出事了：技能亂觸發／燒太多 token", "def": "剛剛那個 session 技能一直亂觸發", "steps": ["你對 agent 說：figure out what went wrong with superpowers in this session。", "diagnosing-superpowers 讀 session transcript，找技能誤觸發／沉默／偏離計畫／燒 token 的證據。", "以逐行證據報告發生了什麼。", "需要時打包清洗過的 bundle 供開 bug report。"], "end": "也可以指定 session id 查舊 session。"}, {"title": "系統化除錯＋完成前驗證", "def": "登入後偶爾被踢回登入頁", "steps": ["systematic-debugging：4 階段根因流程，先重現與追蹤根因，不亂猜修法。", "用 root-cause-tracing／condition-based-waiting 等技巧定位「{input}」的真正原因。", "修復後 verification-before-completion：拿證據證明真的修好。", "哲學：證據勝於宣稱（Evidence over claims）。"], "end": "沒有驗證證據，不宣稱完成。"}];
+
+const $=id=>document.getElementById(id);
+let selected=SKILLS[0].name;
+function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function render(){
+ const q=$('q').value.trim().toLowerCase(),cat=$('cat').value,inv=$('inv').value;
+ const list=SKILLS.filter(s=>(!q||(s.name+' '+s.zh+' '+s.desc+' '+s.kw).toLowerCase().includes(q))&&(!cat||s.cat===cat)&&(!inv||s.inv===inv));
+ $('count').textContent='顯示 '+list.length+' / '+SKILLS.length+' 個技能';
+ $('grid').innerHTML=list.map(s=>`<div class="skill ${s.name===selected?'sel':''}" onclick="pick('${s.name}')"><b>/${esc(s.name)}</b><div>${esc(s.zh)}</div><span class="tag">${esc(s.cat)}</span><span class="tag">${esc(s.inv)}</span><p class="sub">${esc(s.desc)}</p></div>`).join('')||'<p class="sub">沒有符合的技能，換個關鍵字試試。</p>';
+}
+function pick(n){selected=n;const s=SKILLS.find(x=>x.name===n);
+ $('detail').innerHTML=`<h3 style="font-family:monospace;color:var(--acc)">/${esc(s.name)} — ${esc(s.zh)}</h3><p><span class="tag">${esc(s.cat)}</span><span class="tag">${esc(s.inv)}</span></p><p>${esc(s.desc)}</p><p><b>什麼時候用：</b>${esc(s.when)}</p><p><b>它會怎麼做（依 README）：</b>${esc(s.how)}</p><p class="sub">註：此為 README 摘要層級說明，非完整 SKILL.md 原文（子集）。</p>`;
+ render();buildCmd();
+}
+function buildCmd(){
+ const a=$('agent').value;let cmd=INSTALL[a]||'';
+ cmd=cmd.replaceAll('{skill}',selected);
+ if($('onlyOne').checked&&SINGLE[a])cmd=SINGLE[a].replaceAll('{skill}',selected);
+ $('cmd').textContent=cmd;
+ $('cmdNote').textContent=NOTES[a]||'';
+}
+async function copyCmd(){try{await navigator.clipboard.writeText($('cmd').textContent);$('copyMsg').textContent='已複製到剪貼簿 ✓'}catch(e){$('copyMsg').textContent='複製失敗，請手動選取上方文字複製'}}
+function runScenario(){
+ const sc=SCENARIOS[+$('scenario').value];const input=$('scenarioInput').value.trim()||sc.def;
+ $('out').textContent='【模擬輸出 mock — 非真實 agent 執行】\n情境：'+sc.title+'\n你的輸入：「'+input+'」\n\n'+sc.steps.map((s,i)=>(i+1)+'. '+s.replaceAll('{input}',input)).join('\n')+'\n\n結尾提醒：'+sc.end;
+}
+function init(){
+ const cats=[...new Set(SKILLS.map(s=>s.cat))],invs=[...new Set(SKILLS.map(s=>s.inv))];
+ $('cat').innerHTML='<option value="">全部分類</option>'+cats.map(c=>`<option>${esc(c)}</option>`).join('');
+ $('inv').innerHTML='<option value="">全部觸發方式</option>'+invs.map(c=>`<option>${esc(c)}</option>`).join('');
+ $('agent').innerHTML=Object.keys(INSTALL).map(a=>`<option>${esc(a)}</option>`).join('');
+ $('scenario').innerHTML=SCENARIOS.map((s,i)=>`<option value="${i}">${esc(s.title)}</option>`).join('');
+ $('scenarioInput').value=SCENARIOS[0].def;
+ ['q','cat','inv'].forEach(id=>$(id).addEventListener('input',render));
+ ['agent','onlyOne'].forEach(id=>$(id).addEventListener('input',buildCmd));
+ $('scenario').addEventListener('input',e=>{$('scenarioInput').value=SCENARIOS[+e.target.value].def});
+ pick(selected);
+}
+document.addEventListener('DOMContentLoaded',init);
+</script></body></html>
